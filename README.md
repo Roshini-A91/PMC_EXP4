@@ -2,10 +2,8 @@
 ## NAME: ROSHINI A
 ## REG.NO: 212224230233
 
-## Aim:
-To Interface a 16X2 LCD display to ARM controller  , and simulate it in Proteus 
-## Components required: 
-STM32 CUBE IDE, Proteus 8 simulator .
+ ## Aim: To Interface a 16X2 LCD display to ARM controller  , and simulate it in Proteus 
+## Components required: STM32 CUBE IDE, Proteus 8 simulator .
 ## Theory 
 The full form of an ARM is an advanced reduced instruction set computer (RISC) machine, and it is a 32-bit processor architecture expanded by ARM holdings. The applications of an ARM processor include several microcontrollers as well as processors. The architecture of an ARM processor was licensed by many corporations for designing ARM processor-based SoC products and CPUs. This allows the corporations to manufacture their products using ARM architecture. Likewise, all main semiconductor companies will make ARM-based SOCs such as Samsung, Atmel, TI etc.
 
@@ -185,7 +183,7 @@ https://engineeringxpert.com/wp-content/uploads/2022/04/26.png
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2025 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -197,11 +195,7 @@ https://engineeringxpert.com/wp-content/uploads/2022/04/26.png
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-# include "lcd.h"
-Lcd_PortType ports[]={GPIOA,GPIOA,GPIOA,GPIOA};
-Lcd_PinType pins[]={GPIO_PIN_3,GPIO_PIN_2,GPIO_PIN_1,GPIO_PIN_0};
-Lcd_HandleTypeDef lcd;
-
+#include "lcd.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -231,7 +225,6 @@ Lcd_HandleTypeDef lcd;
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
-void lcd_display(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -269,7 +262,16 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
-  lcd=Lcd_create(ports,pins,GPIOB,GPIO_PIN_0,GPIOB,GPIO_PIN_1,LCD_4_BIT_MODE);
+  Lcd_PortType ports[] = { GPIOA, GPIOA, GPIOA, GPIOA };
+  Lcd_PinType pins[] = {GPIO_PIN_3, GPIO_PIN_2, GPIO_PIN_1, GPIO_PIN_0};
+  Lcd_HandleTypeDef lcd;
+  lcd = Lcd_create(ports, pins, GPIOB, GPIO_PIN_0, GPIOB, GPIO_PIN_1, LCD_4_BIT_MODE);
+  Lcd_cursor(&lcd, 0,1);
+  Lcd_string(&lcd, "Roshini");
+  Lcd_cursor(&lcd, 1,1);
+  Lcd_string(&lcd, "212224230233");
+
+
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */
@@ -277,20 +279,15 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
-  {
-	  lcd_display();
-    /* USER CODE END WHILE */
+    {
 
-    /* USER CODE BEGIN 3 */
-  }
+      /* USER CODE BEGIN 3 */
+    }
+    /* USER CODE
+
   /* USER CODE END 3 */
 }
-void lcd_display(){
-	Lcd_cursor(&lcd,0,1);
-	Lcd_string(&lcd,"LATHIKA K\n");
-	Lcd_cursor(&lcd,1,1);
-	Lcd_string(&lcd,"212224230140\n");
-}
+
 /**
   * @brief System Clock Configuration
   * @retval None
@@ -379,10 +376,12 @@ void Error_Handler(void)
   /* User can add his own implementation to report the HAL error return state */
   __disable_irq();
   while (1)
-  {
+    {
+
+    }
+        /* USER CODE END 3 */
   }
-  /* USER CODE END Error_Handler_Debug */
-}
+
 
 #ifdef  USE_FULL_ASSERT
 /**
@@ -401,20 +400,18 @@ void assert_failed(uint8_t *file, uint32_t line)
 }
 #endif /* USE_FULL_ASSERT */
 
-
 ```
 
 
 
 ## Output screen shots of proteus  :
- 
- ![Screenshot 2025-04-08 114205](https://github.com/user-attachments/assets/af30c005-f479-4cbe-8bd1-91ffab12429a)
-![WhatsApp Image 2026-03-11 at 12 12 21 PM](https://github.com/user-attachments/assets/e25cd8e9-c766-4302-870b-25abee5b3c8a)
- 
+ <img width="1919" height="1062" alt="Screenshot 2026-02-17 223633" src="https://github.com/user-attachments/assets/886e9e34-fd4b-462b-8c4a-43d2cc82ffb0" />
+<img width="1603" height="828" alt="image" src="https://github.com/user-attachments/assets/e835f765-33b2-4bdf-bcb7-e27abd6897b1" />
 
- ## CIRCUIT DIAGRAM (EXPORT THE GRAPHICS TO PDF AND ADD THE SCREEN SHOT HERE): 
+
  
-![Screenshot 2025-04-08 114347](https://github.com/user-attachments/assets/2cfa80a8-7908-442f-abbb-a2582fbf5b71)
+ ## CIRCUIT DIAGRAM (EXPORT THE GRAPHICS TO PDF AND ADD THE SCREEN SHOT HERE): 
+ <img width="1031" height="762" alt="Screenshot 2026-02-17 223607" src="https://github.com/user-attachments/assets/b7cdd769-63fd-493b-8745-afdd570c5ab3" />
 
  
 ## Result :

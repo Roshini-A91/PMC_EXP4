@@ -410,7 +410,7 @@ void assert_failed(uint8_t *file, uint32_t line)
  
  ![Screenshot 2025-04-08 114205](https://github.com/user-attachments/assets/af30c005-f479-4cbe-8bd1-91ffab12429a)
 ![WhatsApp Image 2026-03-11 at 12 12 21 PM](https://github.com/user-attachments/assets/e25cd8e9-c766-4302-870b-25abee5b3c8a)
-
+ 
 
  ## CIRCUIT DIAGRAM (EXPORT THE GRAPHICS TO PDF AND ADD THE SCREEN SHOT HERE): 
  
